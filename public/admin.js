@@ -1,41 +1,39 @@
-// 🔧 CONFIGURAÇÃO DO FIREBASE (trocaremos já já)
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-// ⚠️ VAI SUBSTITUIR PELOS SEUS DADOS
+// Firebase config (SEM IMPORT)
 const firebaseConfig = {
-  apiKey: "SUA_API_KEY",
+  apiKey: "AIzaSyBWPZsyVoouCVMOMWeuF0sXzbW74-SZDUA",
   authDomain: "simpl3d-nfc.firebaseapp.com",
   projectId: "simpl3d-nfc",
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+// Inicializa Firebase
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
+// Função GLOBAL
 window.salvar = async function () {
-  const tagId = document.getElementById("tagId").value.trim();
-  const responsavel = document.getElementById("responsavel").value;
-  const telefone = document.getElementById("telefone").value;
-  const crianca = document.getElementById("crianca").value;
-  const obs = document.getElementById("obs").value;
-
-  if (!tagId) {
-    alert("Informe o ID da tag");
-    return;
-  }
-
   try {
-    await setDoc(doc(db, "tags", tagId), {
-      responsavel,
-      telefone,
-      crianca,
-      obs,
-      criadoEm: new Date()
-    });
+    const tagId = document.getElementById("tagId").value.trim();
 
-    document.getElementById("status").innerText = "✅ Tag salva com sucesso!";
+    if (!tagId) {
+      alert("Informe o ID da tag");
+      return;
+    }
+
+    const dados = {
+      responsavel1: document.getElementById("resp1").value,
+      telefone1: document.getElementById("tel1").value,
+      responsavel2: document.getElementById("resp2").value,
+      telefone2: document.getElementById("tel2").value,
+      crianca: document.getElementById("crianca").value,
+      observacoes: document.getElementById("obs").value,
+      atualizadoEm: new Date(),
+    };
+
+    await db.collection("tags").doc(tagId).set(dados);
+
+    alert("✅ Tag salva com sucesso!");
   } catch (e) {
     console.error(e);
-    document.getElementById("status").innerText = "❌ Erro ao salvar";
+    alert("❌ Erro ao salvar");
   }
 };

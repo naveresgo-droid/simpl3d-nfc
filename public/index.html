@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <title>Simpl3D NFC</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #0b1220, #020617);
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0b1633, #020617);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -22,181 +18,167 @@
     }
 
     .card {
+      background: rgba(10, 20, 40, 0.85);
+      border-radius: 18px;
+      padding: 28px;
       width: 100%;
-      max-width: 420px;
-      background: #0f172a;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,.4);
-    }
-
-    .icon {
-      text-align: center;
-      font-size: 40px;
-      margin-bottom: 8px;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
     }
 
     h1 {
       text-align: center;
-      margin: 0;
-      font-size: 22px;
+      margin-bottom: 8px;
     }
 
     .tag-id {
-      display: inline-block;
-      margin: 10px auto 20px;
+      display: block;
+      margin: 0 auto 20px;
+      background: #16a34a;
+      color: #022c22;
+      font-size: 13px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: #064e3b;
-      color: #22c55e;
-      font-size: 13px;
-      text-align: center;
+      width: fit-content;
+      font-weight: bold;
     }
 
     .field {
-      background: #020617;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .label {
-      display: block;
       font-size: 12px;
-      color: #94a3b8;
+      opacity: .7;
       margin-bottom: 4px;
     }
 
     .value {
-      font-size: 15px;
+      background: #020617;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button.copy {
+      background: #16a34a;
+      border: none;
+      color: #022c22;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
       font-weight: bold;
     }
 
-    .phone {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .phone-value {
-      color: #22c55e;
-      word-break: break-all;
-    }
-
-    .copy-btn {
-      background: #064e3b;
-      border: none;
-      color: #22c55e;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .copy-btn:hover {
-      background: #065f46;
-    }
-
-    .footer {
+    footer {
       text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      margin-top: 16px;
+      font-size: 11px;
+      opacity: .5;
+      margin-top: 18px;
     }
   </style>
 </head>
 
 <body>
+
   <div class="card">
-    <div class="icon">🎒</div>
     <h1>Informações da Tag</h1>
-    <div class="tag-id" id="tagId">—</div>
+    <span class="tag-id" id="tagId">---</span>
 
     <div class="field">
-      <span class="label">Responsável 1</span>
-      <span id="responsavel1" class="value">—</span>
+      <div class="label">Responsável 1</div>
+      <div class="value" id="responsavel1">—</div>
     </div>
 
-    <div class="field phone">
-      <div>
-        <span class="label">Telefone 1</span>
-        <span id="telefone1" class="value phone-value">—</span>
+    <div class="field">
+      <div class="label">Telefone 1</div>
+      <div class="value">
+        <span id="telefone1">—</span>
+        <button class="copy" onclick="copiar('telefone1')">Copiar</button>
       </div>
-      <button class="copy-btn" onclick="copiarTelefone('telefone1')">📋 Copiar</button>
     </div>
 
     <div class="field">
-      <span class="label">Responsável 2</span>
-      <span id="responsavel2" class="value">—</span>
+      <div class="label">Responsável 2</div>
+      <div class="value" id="responsavel2">—</div>
     </div>
 
-    <div class="field phone">
-      <div>
-        <span class="label">Telefone 2</span>
-        <span id="telefone2" class="value phone-value">—</span>
+    <div class="field">
+      <div class="label">Telefone 2</div>
+      <div class="value">
+        <span id="telefone2">—</span>
+        <button class="copy" onclick="copiar('telefone2')">Copiar</button>
       </div>
-      <button class="copy-btn" onclick="copiarTelefone('telefone2')">📋 Copiar</button>
     </div>
 
     <div class="field">
-      <span class="label">Criança</span>
-      <span id="crianca" class="value">—</span>
+      <div class="label">Criança</div>
+      <div class="value" id="crianca">—</div>
     </div>
 
     <div class="field">
-      <span class="label">Observações</span>
-      <span id="observacoes" class="value">—</span>
+      <div class="label">Observações</div>
+      <div class="value" id="observacoes">—</div>
     </div>
 
-    <div class="footer">
-      Tag NFC de segurança · Simpl3D
-    </div>
+    <footer>Tag NFC de segurança · Simpl3D</footer>
   </div>
 
-  <script>
-    // ====== CONFIGURAÇÃO ======
-    const API_URL = "COLE_AQUI_SUA_URL_DO_GOOGLE_APPS_SCRIPT";
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-    // ====== PEGAR TAG DA URL ======
-    const tag = window.location.pathname.replace("/", "");
-    document.getElementById("tagId").innerText = tag || "—";
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "simpl3d-nfc.firebaseapp.com",
+      projectId: "simpl3d-nfc"
+    };
 
-    if (!tag) {
-      alert("Nenhuma tag informada na URL");
-    } else {
-      carregarDados(tag);
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    // ====== BUSCAR DADOS ======
-    async function carregarDados(tagId) {
+    // pega o ID da tag pela URL
+    const tagId = window.location.pathname.replace("/", "");
+    document.getElementById("tagId").innerText = tagId;
+
+    async function carregarDados() {
       try {
-        const res = await fetch(`${API_URL}?tag=${tagId}`);
-        const dados = await res.json();
+        const ref = doc(db, "tags", tagId);
+        const snap = await getDoc(ref);
 
-        document.getElementById("responsavel1").innerText = dados.responsavel1 || "—";
-        document.getElementById("telefone1").innerText = dados.telefone1 || "—";
+        if (!snap.exists()) {
+          alert("Tag não encontrada");
+          return;
+        }
 
-        document.getElementById("responsavel2").innerText = dados.responsavel2 || "—";
-        document.getElementById("telefone2").innerText = dados.telefone2 || "—";
+        const d = snap.data();
 
-        document.getElementById("crianca").innerText = dados.crianca || "—";
-        document.getElementById("observacoes").innerText = dados.observacoes || "—";
+        document.getElementById("responsavel1").innerText = d.responsavel1 || "—";
+        document.getElementById("telefone1").innerText = d.telefone1 || "—";
+        document.getElementById("responsavel2").innerText = d.responsavel2 || "—";
+        document.getElementById("telefone2").innerText = d.telefone2 || "—";
+        document.getElementById("crianca").innerText = d.crianca || "—";
+        document.getElementById("observacoes").innerText = d.observacoes || "—";
+
       } catch (e) {
         alert("Erro ao carregar dados da tag");
+        console.error(e);
       }
     }
 
-    // ====== COPIAR TELEFONE ======
-    function copiarTelefone(id) {
-      const texto = document.getElementById(id).innerText;
-      if (!texto || texto === "—") return;
+    carregarDados();
 
-      navigator.clipboard.writeText(texto).then(() => {
-        alert("Telefone copiado!");
-      });
-    }
+    window.copiar = (id) => {
+      const texto = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(texto);
+      alert("Número copiado!");
+    };
   </script>
+
 </body>
 </html>
