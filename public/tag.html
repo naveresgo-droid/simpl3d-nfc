@@ -1,123 +1,62 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Informações da Tag</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBWPZsyVoouCVMOMWeuF0sXzbW74-SZDUA",
+    authDomain: "simpl3d-nfc.firebaseapp.com",
+    projectId: "simpl3d-nfc"
+  };
 
-  <style>
-    body {
-      background: #0b0f14;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 20px;
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // 🔑 RESOLUÇÃO DEFINITIVA DO ID
+  function getTagId() {
+    const params = new URLSearchParams(window.location.search);
+    let id = params.get("id");
+
+    if (!id) {
+      // pega da URL tipo /tag-0003
+      const path = window.location.pathname;
+      id = path.replace("/", "");
     }
 
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #111827;
-      border-radius: 12px;
-      padding: 20px;
+    return id;
+  }
+
+  const id = getTagId();
+
+  document.getElementById("tagId").innerText = id;
+
+  db.collection("tags").doc(id).get().then(doc => {
+    if (!doc.exists) {
+      alert("Tag não encontrada");
+      return;
     }
 
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
+    const d = doc.data();
+
+    document.getElementById("r1").innerText = d.responsavel1 || "-";
+    document.getElementById("t1").innerText = d.telefone1 || "-";
+    document.getElementById("r2").innerText = d.responsavel2 || "-";
+    document.getElementById("t2").innerText = d.telefone2 || "-";
+    document.getElementById("crianca").innerText = d.crianca || "-";
+    document.getElementById("obs").innerText = d.observacoes || "-";
+
+    // 📞 + 💬 BOTÕES RESPONSÁVEL 1
+    if (d.telefone1) {
+      const tel = d.telefone1.replace(/\D/g, "");
+      document.getElementById("a1").innerHTML = `
+        <a class="btn" href="tel:${tel}">📞 Ligar</a>
+        <a class="btn" href="https://wa.me/55${tel}" target="_blank">💬 WhatsApp</a>
+      `;
     }
 
-    label {
-      font-size: 13px;
-      opacity: 0.8;
+    // 📞 + 💬 BOTÕES RESPONSÁVEL 2
+    if (d.telefone2) {
+      const tel = d.telefone2.replace(/\D/g, "");
+      document.getElementById("a2").innerHTML = `
+        <a class="btn" href="tel:${tel}">📞 Ligar</a>
+        <a class="btn" href="https://wa.me/55${tel}" target="_blank">💬 WhatsApp</a>
+      `;
     }
-
-    input, textarea {
-      width: 100%;
-      margin-bottom: 8px;
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
-      background: #020617;
-      color: #fff;
-    }
-
-    textarea {
-      resize: none;
-      height: 80px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .actions a {
-      flex: 1;
-      text-align: center;
-      padding: 10px;
-      border-radius: 8px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .actions a.whats {
-      background: #22c55e;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      opacity: 0.6;
-      margin-top: 10px;
-    }
-  </style>
-</head>
-
-<body>
-  <div class="card">
-    <h2>Informações da Tag</h2>
-
-    <label>Responsável 1</label>
-    <input id="responsavel1" readonly>
-
-    <label>Telefone 1</label>
-    <input id="telefone1" readonly>
-
-    <div class="actions" id="acoes1">
-      <a id="ligar1">📞 Ligar</a>
-      <a id="whats1" class="whats">💬 WhatsApp</a>
-    </div>
-
-    <label>Responsável 2</label>
-    <input id="responsavel2" readonly>
-
-    <label>Telefone 2</label>
-    <input id="telefone2" readonly>
-
-    <div class="actions" id="acoes2">
-      <a id="ligar2">📞 Ligar</a>
-      <a id="whats2" class="whats">💬 WhatsApp</a>
-    </div>
-
-    <label>Criança</label>
-    <input id="crianca" readonly>
-
-    <label>Observações</label>
-    <textarea id="observacoes" readonly></textarea>
-
-    <div class="footer">
-      Tag NFC de segurança · Simpl3D
-    </div>
-  </div>
-
-  <!-- Firebase -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-  <script src="tag.js"></script>
-</body>
-</html>
+  });
+</script>
