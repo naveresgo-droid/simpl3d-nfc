@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin · NFC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background: #0b0f14;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #020617;
+      color: #fff;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #15803d;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Admin · NFC</h2>
+
+    <label>ID da Tag</label>
+    <input id="tagId" placeholder="tag-0006" onblur="carregarTag()">
+
+    <label>Status da Tag</label>
+    <select id="ativo">
+      <option value="true">Ativa</option>
+      <option value="false">Desativada</option>
+    </select>
+
+    <label>Responsável 1</label>
+    <input id="responsavel1">
+
+    <label>Telefone 1</label>
+    <input id="telefone1">
+
+    <label>Responsável 2</label>
+    <input id="responsavel2">
+
+    <label>Telefone 2</label>
+    <input id="telefone2">
+
+    <label>Criança</label>
+    <input id="crianca">
+
+    <label>Observações</label>
+    <textarea id="observacoes"></textarea>
+
+    <button onclick="salvar()">Salvar</button>
+
+    <div class="footer">
+      Painel administrativo · Simpl3D
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <!-- JS -->
+  <script src="admin.js"></script>
+</body>
+</html>

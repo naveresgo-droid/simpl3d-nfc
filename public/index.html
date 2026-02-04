@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simpl3D NFC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #0b1633, #020617);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(10, 20, 40, 0.85);
+      border-radius: 18px;
+      padding: 28px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.6);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .tag-id {
+      display: block;
+      margin: 0 auto 20px;
+      background: #16a34a;
+      color: #022c22;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      font-weight: bold;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .label {
+      font-size: 12px;
+      opacity: .7;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      background: #020617;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button.copy {
+      background: #16a34a;
+      border: none;
+      color: #022c22;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      opacity: .5;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Informações da Tag</h1>
+    <span class="tag-id" id="tagId">---</span>
+
+    <div class="field">
+      <div class="label">Responsável 1</div>
+      <div class="value" id="responsavel1">—</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Telefone 1</div>
+      <div class="value">
+        <span id="telefone1">—</span>
+        <button class="copy" onclick="copiar('telefone1')">Copiar</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="label">Responsável 2</div>
+      <div class="value" id="responsavel2">—</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Telefone 2</div>
+      <div class="value">
+        <span id="telefone2">—</span>
+        <button class="copy" onclick="copiar('telefone2')">Copiar</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="label">Criança</div>
+      <div class="value" id="crianca">—</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Observações</div>
+      <div class="value" id="observacoes">—</div>
+    </div>
+
+    <footer>Tag NFC de segurança · Simpl3D</footer>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "simpl3d-nfc.firebaseapp.com",
+      projectId: "simpl3d-nfc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // pega o ID da tag pela URL
+    const tagId = window.location.pathname.replace("/", "");
+    document.getElementById("tagId").innerText = tagId;
+
+    async function carregarDados() {
+      try {
+        const ref = doc(db, "tags", tagId);
+        const snap = await getDoc(ref);
+
+        if (!snap.exists()) {
+          alert("Tag não encontrada");
+          return;
+        }
+
+        const d = snap.data();
+
+        document.getElementById("responsavel1").innerText = d.responsavel1 || "—";
+        document.getElementById("telefone1").innerText = d.telefone1 || "—";
+        document.getElementById("responsavel2").innerText = d.responsavel2 || "—";
+        document.getElementById("telefone2").innerText = d.telefone2 || "—";
+        document.getElementById("crianca").innerText = d.crianca || "—";
+        document.getElementById("observacoes").innerText = d.observacoes || "—";
+
+      } catch (e) {
+        alert("Erro ao carregar dados da tag");
+        console.error(e);
+      }
+    }
+
+    carregarDados();
+
+    window.copiar = (id) => {
+      const texto = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(texto);
+      alert("Número copiado!");
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Informações da Tag</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background: #0b0f14;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #020617;
+      color: #fff;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .actions a {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .actions a.whats {
+      background: #22c55e;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Informações da Tag</h2>
+
+    <label>Responsável 1</label>
+    <input id="responsavel1" readonly>
+
+    <label>Telefone 1</label>
+    <input id="telefone1" readonly>
+
+    <div class="actions" id="acoes1">
+      <a id="ligar1">📞 Ligar</a>
+      <a id="whats1" class="whats">💬 WhatsApp</a>
+    </div>
+
+    <label>Responsável 2</label>
+    <input id="responsavel2" readonly>
+
+    <label>Telefone 2</label>
+    <input id="telefone2" readonly>
+
+    <div class="actions" id="acoes2">
+      <a id="ligar2">📞 Ligar</a>
+      <a id="whats2" class="whats">💬 WhatsApp</a>
+    </div>
+
+    <label>Criança</label>
+    <input id="crianca" readonly>
+
+    <label>Observações</label>
+    <textarea id="observacoes" readonly></textarea>
+
+    <div class="footer">
+      Tag NFC de segurança · Simpl3D
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="tag.js"></script>
+</body>
+</html>

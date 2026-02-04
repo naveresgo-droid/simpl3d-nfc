@@ -1,0 +1,4 @@
+.firebase/
+hosting.*.cache
+node_modules/
+.DS_Store
